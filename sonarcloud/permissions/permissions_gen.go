@@ -80,9 +80,12 @@ type CreateTemplateRequest struct {
 // CreateTemplateResponse is the response for CreateTemplateRequest
 type CreateTemplateResponse struct {
 	PermissionTemplate struct {
+		CreatedAt         string `json:"createdAt,omitempty"`
 		Description       string `json:"description,omitempty"`
+		Id                string `json:"id,omitempty"`
 		Name              string `json:"name,omitempty"`
 		ProjectKeyPattern string `json:"projectKeyPattern,omitempty"`
+		UpdatedAt         string `json:"updatedAt,omitempty"`
 	} `json:"permissionTemplate,omitempty"`
 }
 

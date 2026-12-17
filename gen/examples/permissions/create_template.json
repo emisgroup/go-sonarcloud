@@ -1,0 +1,10 @@
+{
+  "permissionTemplate": {
+    "id": "AU-Tpxb--iU5OvuD2FLy",
+    "name": "Finance",
+    "description": "Permissions for financially related projects",
+    "projectKeyPattern": ".*\\.finance\\..*",
+    "createdAt": "2016-01-01T00:00:00+0000",
+    "updatedAt": "2016-01-01T00:00:00+0000"
+  }
+}
