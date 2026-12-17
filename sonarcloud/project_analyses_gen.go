@@ -3,9 +3,9 @@ package sonarcloud
 import (
 	"encoding/json"
 	"fmt"
+	"github.com/emisgroup/go-sonarcloud/sonarcloud/paging"
+	"github.com/emisgroup/go-sonarcloud/sonarcloud/project_analyses"
 	"github.com/go-playground/form/v4"
-	"github.com/reinoudk/go-sonarcloud/sonarcloud/paging"
-	"github.com/reinoudk/go-sonarcloud/sonarcloud/project_analyses"
 	"strings"
 )
 

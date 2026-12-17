@@ -3,6 +3,7 @@ package qualitygates
 // AUTOMATICALLY GENERATED, DO NOT EDIT BY HAND!
 
 // CopyRequest Copy a Quality Gate.<br>Requires the 'Administer Quality Gates' permission.
+// Deprecated: this action has been deprecated since version 16 September, 2025
 type CopyRequest struct {
 	Id           string `form:"id,omitempty"`           // The ID of the source quality gate
 	Name         string `form:"name,omitempty"`         // The name of the quality gate to create
@@ -10,6 +11,7 @@ type CopyRequest struct {
 }
 
 // CreateRequest Create a Quality Gate.<br>Requires the 'Administer Quality Gates' permission.
+// Deprecated: this action has been deprecated since version 16 September, 2025
 type CreateRequest struct {
 	Name         string `form:"name,omitempty"`         // The name of the quality gate to create
 	Organization string `form:"organization,omitempty"` // Organization key.
@@ -22,6 +24,7 @@ type CreateResponse struct {
 }
 
 // CreateConditionRequest Add a new condition to a quality gate.<br>Requires the 'Administer Quality Gates' permission.
+// Deprecated: this action has been deprecated since version 16 September, 2025
 type CreateConditionRequest struct {
 	Error        string `form:"error,omitempty"`        // Condition error threshold
 	GateId       string `form:"gateId,omitempty"`       // ID of the quality gate
@@ -40,12 +43,14 @@ type CreateConditionResponse struct {
 }
 
 // DeleteConditionRequest Delete a condition from a quality gate.<br>Requires the 'Administer Quality Gates' permission.
+// Deprecated: this action has been deprecated since version 16 September, 2025
 type DeleteConditionRequest struct {
 	Id           string `form:"id,omitempty"`           // Condition ID
 	Organization string `form:"organization,omitempty"` // Organization key.
 }
 
 // DeselectRequest Remove the association of a project from a quality gate.<br>Requires one of the following permissions:<ul><li>'Administer Quality Gates'</li><li>'Administer' rights on the project</li></ul>
+// Deprecated: this action has been deprecated since version 16 September, 2025
 type DeselectRequest struct {
 	Organization string `form:"organization,omitempty"` // Organization key.
 	ProjectId    string `form:"projectId,omitempty"`    // Project id
@@ -53,12 +58,14 @@ type DeselectRequest struct {
 }
 
 // DestroyRequest Delete a Quality Gate.<br>Requires the 'Administer Quality Gates' permission.
+// Deprecated: this action has been deprecated since version 16 September, 2025
 type DestroyRequest struct {
 	Id           string `form:"id,omitempty"`           // ID of the quality gate to delete
 	Organization string `form:"organization,omitempty"` // Organization key.
 }
 
 // GetByProjectRequest Get the quality gate of a project.<br />Requires one of the following permissions:<ul><li>'Administer' rights on the specified project</li><li>'Browse' on the specified project</li></ul>
+// Deprecated: this action has been deprecated since version 16 September, 2025
 type GetByProjectRequest struct {
 	Organization string `form:"organization,omitempty"` // Organization key.
 	Project      string `form:"project,omitempty"`      // Project key
@@ -74,6 +81,7 @@ type GetByProjectResponse struct {
 }
 
 // ListRequest Get a list of quality gates
+// Deprecated: this action has been deprecated since version 16 September, 2025
 type ListRequest struct {
 	Organization string `form:"organization,omitempty"` // Organization key.
 }
@@ -107,6 +115,7 @@ type ListResponse struct {
 }
 
 // ProjectStatusRequest Get the quality gate status of a project or a Compute Engine task.<br />Either 'analysisId', 'projectId' or 'projectKey' must be provided<br />The different statuses returned are: OK, WARN, ERROR, NONE. The NONE status is returned when there is no quality gate associated with the analysis.<br />Returns an HTTP code 404 if the analysis associated with the task is not found or does not exist.<br />Requires one of the following permissions:<ul><li>'Administer' rights on the specified project</li><li>'Browse' on the specified project</li></ul>
+// Deprecated: this action has been deprecated since version 16 September, 2025
 type ProjectStatusRequest struct {
 	AnalysisId  string `form:"analysisId,omitempty"`  // Analysis id
 	Branch      string `form:"branch,omitempty"`      // Branch key
@@ -138,6 +147,7 @@ type ProjectStatusResponse struct {
 }
 
 // RenameRequest Rename a Quality Gate.<br>Requires the 'Administer Quality Gates' permission.
+// Deprecated: this action has been deprecated since version 16 September, 2025
 type RenameRequest struct {
 	Id           string `form:"id,omitempty"`           // ID of the quality gate to rename
 	Name         string `form:"name,omitempty"`         // New name of the quality gate
@@ -145,6 +155,7 @@ type RenameRequest struct {
 }
 
 // SearchRequest Search for projects associated (or not) to a quality gate.<br/>Only authorized projects for current user will be returned.
+// Deprecated: this action has been deprecated since version 16 September, 2025
 type SearchRequest struct {
 	GateId       string `form:"gateId,omitempty"`       // Quality Gate ID
 	Organization string `form:"organization,omitempty"` // Organization key.
@@ -170,6 +181,7 @@ type SearchResponse struct {
 }
 
 // SelectRequest Associate a project to a quality gate.<br>The 'projectId' or 'projectKey' must be provided.<br>Project id as a numeric value is deprecated since 6.1. Please use the id similar to 'AU-TpxcA-iU5OvuD2FLz'.<br>Requires the 'Administer Quality Gates' permission.
+// Deprecated: this action has been deprecated since version 16 September, 2025
 type SelectRequest struct {
 	GateId       string `form:"gateId,omitempty"`       // Quality gate id
 	Organization string `form:"organization,omitempty"` // Organization key.
@@ -178,12 +190,14 @@ type SelectRequest struct {
 }
 
 // SetAsDefaultRequest Set a quality gate as the default quality gate.<br>Requires the 'Administer Quality Gates' permission.
+// Deprecated: this action has been deprecated since version 16 September, 2025
 type SetAsDefaultRequest struct {
 	Id           string `form:"id,omitempty"`           // ID of the quality gate to set as default
 	Organization string `form:"organization,omitempty"` // Organization key.
 }
 
 // ShowRequest Display the details of a quality gate
+// Deprecated: this action has been deprecated since version 16 September, 2025
 type ShowRequest struct {
 	Id           string `form:"id,omitempty"`           // ID of the quality gate. Either id or name must be set
 	Name         string `form:"name,omitempty"`         // Name of the quality gate. Either id or name must be set
@@ -206,9 +220,10 @@ type ShowResponse struct {
 		Metric string  `json:"metric,omitempty"`
 		Op     string  `json:"op,omitempty"`
 	} `json:"conditions,omitempty"`
-	Id        float64 `json:"id,omitempty"`
-	IsBuiltIn bool    `json:"isBuiltIn,omitempty"`
-	Name      string  `json:"name,omitempty"`
+	Id               float64 `json:"id,omitempty"`
+	IsBuiltIn        bool    `json:"isBuiltIn,omitempty"`
+	IsCleanAsYouCode bool    `json:"isCleanAsYouCode,omitempty"`
+	Name             string  `json:"name,omitempty"`
 }
 
 // UnsetDefaultRequest This webservice is no more available : a default quality gate is mandatory.
@@ -223,6 +238,7 @@ type UnsetDefaultResponse struct {
 }
 
 // UpdateConditionRequest Update a condition attached to a quality gate.<br>Requires the 'Administer Quality Gates' permission.
+// Deprecated: this action has been deprecated since version 16 September, 2025
 type UpdateConditionRequest struct {
 	Error        string `form:"error,omitempty"`        // Condition error threshold
 	Id           string `form:"id,omitempty"`           // Condition ID

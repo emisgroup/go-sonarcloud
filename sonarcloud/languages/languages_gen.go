@@ -4,7 +4,8 @@ package languages
 
 // ListRequest List supported programming languages
 type ListRequest struct {
-	Q string `form:"q,omitempty"` // A pattern to match language keys/names against
+	Organization string `form:"organization,omitempty"` // Key of an organization. Its private languages are listed along with the official ones, when the user is a member of the organization.
+	Q            string `form:"q,omitempty"`            // A pattern to match language keys/names against
 }
 
 // ListResponse is the response for ListRequest

@@ -1,6 +1,7 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	. "github.com/dave/jennifer/jen"
 	"github.com/iancoleman/strcase"
@@ -48,6 +49,24 @@ func (s *Service) process(output string) error {
 	for _, action := range s.Actions {
 		fmt.Printf("Processing '%s' - '%s'\n", s.endpoint(), action.Key)
 
+		if action.hasLocalExample(endpoint) {
+			action.HasResponseExample = true
+		}
+
+		var example map[string]interface{}
+		if action.HasResponseExample {
+			var err error
+			example, err = action.example(endpoint)
+			if errors.Is(err, errUnsupportedExample) {
+				// Skip only this action so the rest of the service is still generated.
+				fmt.Printf("Skipping action '%s' - '%s': %+v\n", s.endpoint(), action.Key, err)
+				continue
+			}
+			if err != nil {
+				return fmt.Errorf("could not fetch example: %+v", err)
+			}
+		}
+
 		requestStructGenerator := NewRequestStructGenerator(s, &action)
 		requestStruct := requestStructGenerator.generate()
 		typesFile.Add(requestStruct)
@@ -55,10 +74,7 @@ func (s *Service) process(output string) error {
 		var responseField Field = &EmptyField{}
 		var responseFieldWithoutPaging Field = &EmptyField{}
 		if action.HasResponseExample {
-			example, err := action.fetchExample(endpoint)
-			if err != nil {
-				return fmt.Errorf("could not fetch example: %+v", err)
-			}
+			var err error
 
 			parser := NewFieldParser(s, &action, overrides.Filter(s.endpoint(), action.Key))
 			responseFieldsGenerator := NewResponseFieldsGenerator(parser)
@@ -206,13 +222,13 @@ func (s *Service) postServiceFunc(action Action, endpoint string) *Statement {
 
 // Outputs:
 //
-// if resp.StatusCode >= 300 {
-// 	if errorResponse, err := ErrorResponseFrom(resp); err != nil {
-// 		return nil, fmt.Errorf("could not decode error response: %+v", err)
-// 	} else {
-// 		return nil, errorResponse
-// 	}
-// }
+//	if resp.StatusCode >= 300 {
+//		if errorResponse, err := ErrorResponseFrom(resp); err != nil {
+//			return nil, fmt.Errorf("could not decode error response: %+v", err)
+//		} else {
+//			return nil, errorResponse
+//		}
+//	}
 func nonHTTP2xxErrorHandling(action Action) *Statement {
 	return If().Id("resp").Dot("StatusCode").Op(">=").Lit(300).Block(
 		If().Id("errorResponse").Op(",").Id("err").Op(":=").Qual("", "ErrorResponseFrom").Call(

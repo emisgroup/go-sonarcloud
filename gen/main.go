@@ -24,7 +24,17 @@ var skippedEndpoints = []string{
 // These fields don't need to be in each request struct
 var skippedRequestFields = []string{}
 
+// These request params accept several values by repeating the param, so they are generated as []string.
+// Format: <endpoint>/<action>/<param>
+var multiValueParams = []string{
+	"settings/set/fieldValues",
+	"settings/set/values",
+}
+
 const input = "gen/webservices.json"
+
+// Local response examples, as <endpoint>/<action>.json, for actions whose published example is missing or wrong.
+const examplesDir = "gen/examples"
 const packageName = "sonarcloud"
 
 func main() {

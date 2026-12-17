@@ -3,7 +3,7 @@ package sonarcloud
 import (
 	"encoding/json"
 	"fmt"
-	"github.com/reinoudk/go-sonarcloud/sonarcloud/languages"
+	"github.com/emisgroup/go-sonarcloud/sonarcloud/languages"
 )
 
 // AUTOMATICALLY GENERATED, DO NOT EDIT BY HAND!

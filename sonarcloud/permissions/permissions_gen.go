@@ -1,25 +1,23 @@
 package permissions
 
-import paging "github.com/reinoudk/go-sonarcloud/sonarcloud/paging"
-
 // AUTOMATICALLY GENERATED, DO NOT EDIT BY HAND!
 
 // AddGroupRequest Add permission to a group.<br /> This service defaults to global permissions, but can be limited to project permissions by providing project id or project key.<br /> The group name or group id must be provided. <br />Requires the permission 'Administer' on the specified project.
 type AddGroupRequest struct {
-	GroupId      string `form:"groupId,omitempty"`      // Group id
+	GroupId      string `form:"groupId,omitempty"`      // Group id (deprecated). Use 'groupName' and 'organization' instead.
 	GroupName    string `form:"groupName,omitempty"`    // Group name or 'anyone' (case insensitive)
 	Organization string `form:"organization,omitempty"` // Key of organization, used when group name is set
-	Permission   string `form:"permission,omitempty"`   // Permission<ul><li>Possible values for global permissions: admin, profileadmin, gateadmin, scan, provisioning</li><li>Possible values for project permissions admin, codeviewer, issueadmin, securityhotspotadmin, scan, user</li></ul>
+	Permission   string `form:"permission,omitempty"`   // Permission<ul><li>Possible values for global permissions: admin, profileadmin, gateadmin, scan, provisioning</li><li>Possible values for project permissions admin, codeviewer, issueadmin, securityhotspotadmin, architectureadmin, scan, user</li></ul>
 	ProjectId    string `form:"projectId,omitempty"`    // Project id
 	ProjectKey   string `form:"projectKey,omitempty"`   // Project key
 }
 
 // AddGroupToTemplateRequest Add a group to a permission template.<br /> The group id or group name must be provided. <br />Requires the permission 'Administer' on the organization.
 type AddGroupToTemplateRequest struct {
-	GroupId      string `form:"groupId,omitempty"`      // Group id
+	GroupId      string `form:"groupId,omitempty"`      // Group id (deprecated). Use 'groupName' and 'organization' instead.
 	GroupName    string `form:"groupName,omitempty"`    // Group name or 'anyone' (case insensitive)
 	Organization string `form:"organization,omitempty"` // Key of organization, used when group name is set
-	Permission   string `form:"permission,omitempty"`   // Permission<ul><li>Possible values for project permissions admin, codeviewer, issueadmin, securityhotspotadmin, scan, user</li></ul>
+	Permission   string `form:"permission,omitempty"`   // Permission<ul><li>Possible values for project permissions admin, codeviewer, issueadmin, securityhotspotadmin, architectureadmin, scan, user</li></ul>
 	TemplateId   string `form:"templateId,omitempty"`   // Template id
 	TemplateName string `form:"templateName,omitempty"` // Template name
 }
@@ -27,7 +25,7 @@ type AddGroupToTemplateRequest struct {
 // AddProjectCreatorToTemplateRequest Add a project creator to a permission template.<br>Requires the permission 'Administer' on the organization.
 type AddProjectCreatorToTemplateRequest struct {
 	Organization string `form:"organization,omitempty"` // Key of organization, used when group name is set
-	Permission   string `form:"permission,omitempty"`   // Permission<ul><li>Possible values for project permissions admin, codeviewer, issueadmin, securityhotspotadmin, scan, user</li></ul>
+	Permission   string `form:"permission,omitempty"`   // Permission<ul><li>Possible values for project permissions admin, codeviewer, issueadmin, securityhotspotadmin, architectureadmin, scan, user</li></ul>
 	TemplateId   string `form:"templateId,omitempty"`   // Template id
 	TemplateName string `form:"templateName,omitempty"` // Template name
 }
@@ -36,7 +34,7 @@ type AddProjectCreatorToTemplateRequest struct {
 type AddUserRequest struct {
 	Login        string `form:"login,omitempty"`        // User login
 	Organization string `form:"organization,omitempty"` // Key of organization, used when group name is set
-	Permission   string `form:"permission,omitempty"`   // Permission<ul><li>Possible values for global permissions: admin, profileadmin, gateadmin, scan, provisioning</li><li>Possible values for project permissions admin, codeviewer, issueadmin, securityhotspotadmin, scan, user</li></ul>
+	Permission   string `form:"permission,omitempty"`   // Permission<ul><li>Possible values for global permissions: admin, profileadmin, gateadmin, scan, provisioning</li><li>Possible values for project permissions admin, codeviewer, issueadmin, securityhotspotadmin, architectureadmin, scan, user</li></ul>
 	ProjectId    string `form:"projectId,omitempty"`    // Project id
 	ProjectKey   string `form:"projectKey,omitempty"`   // Project key
 }
@@ -45,7 +43,7 @@ type AddUserRequest struct {
 type AddUserToTemplateRequest struct {
 	Login        string `form:"login,omitempty"`        // User login
 	Organization string `form:"organization,omitempty"` // Key of organization, used when group name is set
-	Permission   string `form:"permission,omitempty"`   // Permission<ul><li>Possible values for project permissions admin, codeviewer, issueadmin, securityhotspotadmin, scan, user</li></ul>
+	Permission   string `form:"permission,omitempty"`   // Permission<ul><li>Possible values for project permissions admin, codeviewer, issueadmin, securityhotspotadmin, architectureadmin, scan, user</li></ul>
 	TemplateId   string `form:"templateId,omitempty"`   // Template id
 	TemplateName string `form:"templateName,omitempty"` // Template name
 }
@@ -75,7 +73,7 @@ type BulkApplyTemplateRequest struct {
 type CreateTemplateRequest struct {
 	Description       string `form:"description,omitempty"`       // Description
 	Name              string `form:"name,omitempty"`              // Name
-	Organization      string `form:"organization,omitempty"`      // Key of organization, used when group name is set
+	Organization      string `form:"organization,omitempty"`      // Key of organization
 	ProjectKeyPattern string `form:"projectKeyPattern,omitempty"` // Project key pattern. Must be a valid Java regular expression
 }
 
@@ -97,20 +95,20 @@ type DeleteTemplateRequest struct {
 
 // RemoveGroupRequest Remove a permission from a group.<br /> This service defaults to global permissions, but can be limited to project permissions by providing project id or project key.<br /> The group id or group name must be provided, not both.<br />Requires the permission 'Administer' on the specified project.
 type RemoveGroupRequest struct {
-	GroupId      string `form:"groupId,omitempty"`      // Group id
+	GroupId      string `form:"groupId,omitempty"`      // Group id (deprecated). Use 'groupName' and 'organization' instead.
 	GroupName    string `form:"groupName,omitempty"`    // Group name or 'anyone' (case insensitive)
 	Organization string `form:"organization,omitempty"` // Key of organization, used when group name is set
-	Permission   string `form:"permission,omitempty"`   // Permission<ul><li>Possible values for global permissions: admin, profileadmin, gateadmin, scan, provisioning</li><li>Possible values for project permissions admin, codeviewer, issueadmin, securityhotspotadmin, scan, user</li></ul>
+	Permission   string `form:"permission,omitempty"`   // Permission<ul><li>Possible values for global permissions: admin, profileadmin, gateadmin, scan, provisioning</li><li>Possible values for project permissions admin, codeviewer, issueadmin, securityhotspotadmin, architectureadmin, scan, user</li></ul>
 	ProjectId    string `form:"projectId,omitempty"`    // Project id
 	ProjectKey   string `form:"projectKey,omitempty"`   // Project key
 }
 
 // RemoveGroupFromTemplateRequest Remove a group from a permission template.<br /> The group id or group name must be provided. <br />Requires the permission 'Administer' on the organization.
 type RemoveGroupFromTemplateRequest struct {
-	GroupId      string `form:"groupId,omitempty"`      // Group id
+	GroupId      string `form:"groupId,omitempty"`      // Group id (deprecated). Use 'groupName' and 'organization' instead.
 	GroupName    string `form:"groupName,omitempty"`    // Group name or 'anyone' (case insensitive)
 	Organization string `form:"organization,omitempty"` // Key of organization, used when group name is set
-	Permission   string `form:"permission,omitempty"`   // Permission<ul><li>Possible values for project permissions admin, codeviewer, issueadmin, securityhotspotadmin, scan, user</li></ul>
+	Permission   string `form:"permission,omitempty"`   // Permission<ul><li>Possible values for project permissions admin, codeviewer, issueadmin, securityhotspotadmin, architectureadmin, scan, user</li></ul>
 	TemplateId   string `form:"templateId,omitempty"`   // Template id
 	TemplateName string `form:"templateName,omitempty"` // Template name
 }
@@ -118,7 +116,7 @@ type RemoveGroupFromTemplateRequest struct {
 // RemoveProjectCreatorFromTemplateRequest Remove a project creator from a permission template.<br>Requires the permission 'Administer' on the organization.
 type RemoveProjectCreatorFromTemplateRequest struct {
 	Organization string `form:"organization,omitempty"` // Key of organization, used when group name is set
-	Permission   string `form:"permission,omitempty"`   // Permission<ul><li>Possible values for project permissions admin, codeviewer, issueadmin, securityhotspotadmin, scan, user</li></ul>
+	Permission   string `form:"permission,omitempty"`   // Permission<ul><li>Possible values for project permissions admin, codeviewer, issueadmin, securityhotspotadmin, architectureadmin, scan, user</li></ul>
 	TemplateId   string `form:"templateId,omitempty"`   // Template id
 	TemplateName string `form:"templateName,omitempty"` // Template name
 }
@@ -127,7 +125,7 @@ type RemoveProjectCreatorFromTemplateRequest struct {
 type RemoveUserRequest struct {
 	Login        string `form:"login,omitempty"`        // User login
 	Organization string `form:"organization,omitempty"` // Key of organization, used when group name is set
-	Permission   string `form:"permission,omitempty"`   // Permission<ul><li>Possible values for global permissions: admin, profileadmin, gateadmin, scan, provisioning</li><li>Possible values for project permissions admin, codeviewer, issueadmin, securityhotspotadmin, scan, user</li></ul>
+	Permission   string `form:"permission,omitempty"`   // Permission<ul><li>Possible values for global permissions: admin, profileadmin, gateadmin, scan, provisioning</li><li>Possible values for project permissions admin, codeviewer, issueadmin, securityhotspotadmin, architectureadmin, scan, user</li></ul>
 	ProjectId    string `form:"projectId,omitempty"`    // Project id
 	ProjectKey   string `form:"projectKey,omitempty"`   // Project key
 }
@@ -136,87 +134,42 @@ type RemoveUserRequest struct {
 type RemoveUserFromTemplateRequest struct {
 	Login        string `form:"login,omitempty"`        // User login
 	Organization string `form:"organization,omitempty"` // Key of organization, used when group name is set
-	Permission   string `form:"permission,omitempty"`   // Permission<ul><li>Possible values for project permissions admin, codeviewer, issueadmin, securityhotspotadmin, scan, user</li></ul>
+	Permission   string `form:"permission,omitempty"`   // Permission<ul><li>Possible values for project permissions admin, codeviewer, issueadmin, securityhotspotadmin, architectureadmin, scan, user</li></ul>
 	TemplateId   string `form:"templateId,omitempty"`   // Template id
 	TemplateName string `form:"templateName,omitempty"` // Template name
 }
 
-// SearchGlobalPermissionsRequest List global permissions. <br />Requires the following permission: 'Administer System'
-// Deprecated: this action has been deprecated since version 6.5
-type SearchGlobalPermissionsRequest struct {
-	Organization string `form:"organization,omitempty"` // Key of organization, used when group name is set
-}
-
-// SearchGlobalPermissionsResponse is the response for SearchGlobalPermissionsRequest
-type SearchGlobalPermissionsResponse struct {
-	Permissions []struct {
-		Description string  `json:"description,omitempty"`
-		GroupsCount float64 `json:"groupsCount,omitempty"`
-		Key         string  `json:"key,omitempty"`
-		Name        string  `json:"name,omitempty"`
-		UsersCount  float64 `json:"usersCount,omitempty"`
-	} `json:"permissions,omitempty"`
-}
-
-// SearchProjectPermissionsRequest List project permissions. A project can be a technical project, a view or a developer.<br />Requires the permission 'Administer' on the specified project.
-// Deprecated: this action has been deprecated since version 6.5
-type SearchProjectPermissionsRequest struct {
-	ProjectId  string `form:"projectId,omitempty"`  // Project id
-	ProjectKey string `form:"projectKey,omitempty"` // Project key
-	Q          string `form:"q,omitempty"`          // Limit search to: <ul><li>project names that contain the supplied string</li><li>project keys that are exactly the same as the supplied string</li></ul>
-	Qualifier  string `form:"qualifier,omitempty"`  // Project qualifier. Filter the results with the specified qualifier. Possible values are:<ul><li>TRK - Projects</li></ul>
-}
-
-// SearchProjectPermissionsResponse is the response for SearchProjectPermissionsRequest
-type SearchProjectPermissionsResponse struct {
-	Paging      paging.Paging `json:"paging,omitempty"`
-	Permissions []struct {
-		Description string `json:"description,omitempty"`
-		Key         string `json:"key,omitempty"`
-		Name        string `json:"name,omitempty"`
-	} `json:"permissions,omitempty"`
-	Projects []struct {
-		Id          string `json:"id,omitempty"`
-		Key         string `json:"key,omitempty"`
-		Name        string `json:"name,omitempty"`
-		Permissions []struct {
-			GroupsCount float64 `json:"groupsCount,omitempty"`
-			Key         string  `json:"key,omitempty"`
-			UsersCount  float64 `json:"usersCount,omitempty"`
-		} `json:"permissions,omitempty"`
-		Qualifier string `json:"qualifier,omitempty"`
-	} `json:"projects,omitempty"`
-}
-
-// GetPaging extracts the paging from SearchProjectPermissionsResponse
-func (r *SearchProjectPermissionsResponse) GetPaging() *paging.Paging {
-	return &r.Paging
-}
-
-// SearchProjectPermissionsResponseAll is the collection for SearchProjectPermissionsRequest
-type SearchProjectPermissionsResponseAll struct {
-	Permissions []struct {
-		Description string `json:"description,omitempty"`
-		Key         string `json:"key,omitempty"`
-		Name        string `json:"name,omitempty"`
-	} `json:"permissions,omitempty"`
-	Projects []struct {
-		Id          string `json:"id,omitempty"`
-		Key         string `json:"key,omitempty"`
-		Name        string `json:"name,omitempty"`
-		Permissions []struct {
-			GroupsCount float64 `json:"groupsCount,omitempty"`
-			Key         string  `json:"key,omitempty"`
-			UsersCount  float64 `json:"usersCount,omitempty"`
-		} `json:"permissions,omitempty"`
-		Qualifier string `json:"qualifier,omitempty"`
-	} `json:"projects,omitempty"`
-}
-
 // SearchTemplatesRequest List permission templates.<br />Requires the permission 'Administer' on the organization.
 type SearchTemplatesRequest struct {
-	Organization string `form:"organization,omitempty"` // Key of organization, used when group name is set
+	Organization string `form:"organization,omitempty"` // Key of organization
 	Q            string `form:"q,omitempty"`            // Limit search to permission template names that contain the supplied string.
+}
+
+// SearchTemplatesResponse is the response for SearchTemplatesRequest
+type SearchTemplatesResponse struct {
+	DefaultTemplates []struct {
+		Qualifier  string `json:"qualifier,omitempty"`
+		TemplateId string `json:"templateId,omitempty"`
+	} `json:"defaultTemplates,omitempty"`
+	PermissionTemplates []struct {
+		CreatedAt   string `json:"createdAt,omitempty"`
+		Description string `json:"description,omitempty"`
+		Id          string `json:"id,omitempty"`
+		Name        string `json:"name,omitempty"`
+		Permissions []struct {
+			GroupsCount        float64 `json:"groupsCount,omitempty"`
+			Key                string  `json:"key,omitempty"`
+			UsersCount         float64 `json:"usersCount,omitempty"`
+			WithProjectCreator bool    `json:"withProjectCreator,omitempty"`
+		} `json:"permissions,omitempty"`
+		ProjectKeyPattern string `json:"projectKeyPattern,omitempty"`
+		UpdatedAt         string `json:"updatedAt,omitempty"`
+	} `json:"permissionTemplates,omitempty"`
+	Permissions []struct {
+		Description string `json:"description,omitempty"`
+		Key         string `json:"key,omitempty"`
+		Name        string `json:"name,omitempty"`
+	} `json:"permissions,omitempty"`
 }
 
 // SetDefaultTemplateRequest Set a permission template as default.<br />Requires the permission 'Administer' on the organization.

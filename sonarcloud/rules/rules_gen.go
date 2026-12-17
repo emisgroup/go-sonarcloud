@@ -1,13 +1,14 @@
 package rules
 
-import paging "github.com/reinoudk/go-sonarcloud/sonarcloud/paging"
+import paging "github.com/emisgroup/go-sonarcloud/sonarcloud/paging"
 
 // AUTOMATICALLY GENERATED, DO NOT EDIT BY HAND!
 
 // RepositoriesRequest List available rule repositories
 type RepositoriesRequest struct {
-	Language string `form:"language,omitempty"` // A language key; if provided, only repositories for the given language will be returned
-	Q        string `form:"q,omitempty"`        // A pattern to match repository keys/names against
+	Language     string `form:"language,omitempty"`     // A language key; if provided, only repositories for the given language will be returned
+	Organization string `form:"organization,omitempty"` // Organization key. If provided and the caller is a member of the organization, the private repositories of the organization are returned in addition to the official ones. Otherwise only the official repositories are returned.
+	Q            string `form:"q,omitempty"`            // A pattern to match repository keys/names against
 }
 
 // RepositoriesResponse is the response for RepositoriesRequest
@@ -21,32 +22,39 @@ type RepositoriesResponse struct {
 
 // SearchRequest Search for a collection of relevant rules matching a specified query.<br/>Since 5.5, following fields in the response have been deprecated :<ul><li>"effortToFixDescription" becomes "gapDescription"</li><li>"debtRemFnCoeff" becomes "remFnGapMultiplier"</li><li>"defaultDebtRemFnCoeff" becomes "defaultRemFnGapMultiplier"</li><li>"debtRemFnOffset" becomes "remFnBaseEffort"</li><li>"defaultDebtRemFnOffset" becomes "defaultRemFnBaseEffort"</li><li>"debtOverloaded" becomes "remFnOverloaded"</li></ul>
 type SearchRequest struct {
-	Activation          string `form:"activation,omitempty"`          // Filter rules that are activated or deactivated on the selected Quality profile. Ignored if the parameter 'qprofile' is not set.
-	ActiveSeverities    string `form:"active_severities,omitempty"`   // Comma-separated list of activation severities, i.e the severity of rules in Quality profiles.
-	Asc                 string `form:"asc,omitempty"`                 // Ascending sort
-	AvailableSince      string `form:"available_since,omitempty"`     // Filters rules added since date. Format is yyyy-MM-dd
-	Cwe                 string `form:"cwe,omitempty"`                 // Comma-separated list of CWE identifiers. Use 'unknown' to select rules not associated to any CWE.
-	F                   string `form:"f,omitempty"`                   // Comma-separated list of the fields to be returned in response. All the fields are returned by default, except actives.Since 5.5, following fields have been deprecated :<ul><li>"defaultDebtRemFn" becomes "defaultRemFn"</li><li>"debtRemFn" becomes "remFn"</li><li>"effortToFixDescription" becomes "gapDescription"</li><li>"debtOverloaded" becomes "remFnOverloaded"</li></ul>
-	Facets              string `form:"facets,omitempty"`              // Comma-separated list of the facets to be computed. No facet is computed by default.
-	IncludeExternal     string `form:"include_external,omitempty"`    // Include external engine rules in the results
-	Inheritance         string `form:"inheritance,omitempty"`         // Comma-separated list of values of inheritance for a rule within a quality profile. Used only if the parameter 'activation' is set.
-	IsTemplate          string `form:"is_template,omitempty"`         // Filter template rules
-	Languages           string `form:"languages,omitempty"`           // Comma-separated list of languages
-	Organization        string `form:"organization,omitempty"`        // Organization key
-	OwaspTop10          string `form:"owaspTop10,omitempty"`          // Comma-separated list of OWASP Top 10 lowercase categories.
-	Q                   string `form:"q,omitempty"`                   // UTF-8 search query
-	Qprofile            string `form:"qprofile,omitempty"`            // Quality profile key to filter on. Used only if the parameter 'activation' is set.
-	Repositories        string `form:"repositories,omitempty"`        // Comma-separated list of repositories
-	RuleKey             string `form:"rule_key,omitempty"`            // Key of rule to search for
-	RuleKeys            string `form:"rule_keys,omitempty"`           // Rule keys
-	S                   string `form:"s,omitempty"`                   // Sort field
-	SansTop25           string `form:"sansTop25,omitempty"`           // Comma-separated list of SANS Top 25 categories.
-	Severities          string `form:"severities,omitempty"`          // Comma-separated list of default severities. Not the same than severity of rules in Quality profiles.
-	SonarsourceSecurity string `form:"sonarsourceSecurity,omitempty"` // Comma-separated list of SonarSource security categories. Use 'others' to select rules not associated with any category
-	Statuses            string `form:"statuses,omitempty"`            // Comma-separated list of status codes
-	Tags                string `form:"tags,omitempty"`                // Comma-separated list of tags. Returned rules match any of the tags (OR operator)
-	TemplateKey         string `form:"template_key,omitempty"`        // Key of the template rule to filter on. Used to search for the custom rules based on this template.
-	Types               string `form:"types,omitempty"`               // Comma-separated list of types. Returned rules match any of the tags (OR operator)
+	Activation                    string `form:"activation,omitempty"`                     // Filter rules that are activated or deactivated on the selected Quality profile. Ignored if the parameter 'qprofile' is not set.
+	ActiveImpactSeverities        string `form:"active_impactSeverities,omitempty"`        // Comma-separated list of Activation Software Quality Severities, i.e the impact severity of rules in Quality profiles.
+	ActiveImpactSoftwareQualities string `form:"active_impactSoftwareQualities,omitempty"` // Comma-separated list of Activation Software Qualities, i.e the impact software quality of rules in Quality profiles.
+	ActiveSeverities              string `form:"active_severities,omitempty"`              // Comma-separated list of activation severities, i.e the severity of rules in Quality profiles. Replaced by 'active_impactSeverities' and 'active_impactSoftwareQualities'.
+	Asc                           string `form:"asc,omitempty"`                            // Ascending sort
+	AvailableSince                string `form:"available_since,omitempty"`                // Filters rules added since date. Format is yyyy-MM-dd
+	CleanCodeAttributeCategories  string `form:"cleanCodeAttributeCategories,omitempty"`   // Comma-separated list of Clean Code Attribute Categories
+	ComplianceStandards           string `form:"complianceStandards,omitempty"`            // Set of compliance standards to filter on. Categories within a standard are comma-separated and behave as an 'or'. Multiple standards are separated by an ampersand and behave as an 'and'.
+	Cwe                           string `form:"cwe,omitempty"`                            // Comma-separated list of CWE identifiers. Use 'unknown' to select rules not associated to any CWE.
+	F                             string `form:"f,omitempty"`                              // Comma-separated list of the fields to be returned in response. All the fields are returned by default, except actives.Since 5.5, following fields have been deprecated :<ul><li>"defaultDebtRemFn" becomes "defaultRemFn"</li><li>"debtRemFn" becomes "remFn"</li><li>"effortToFixDescription" becomes "gapDescription"</li><li>"debtOverloaded" becomes "remFnOverloaded"</li></ul>
+	Facets                        string `form:"facets,omitempty"`                         // Comma-separated list of the facets to be computed. No facet is computed by default.
+	ImpactSeverities              string `form:"impactSeverities,omitempty"`               // Comma-separated list of Software Quality Severities
+	ImpactSoftwareQualities       string `form:"impactSoftwareQualities,omitempty"`        // Comma-separated list of Software Qualities
+	IncludeExternal               string `form:"include_external,omitempty"`               // Include external engine rules in the results
+	Inheritance                   string `form:"inheritance,omitempty"`                    // Comma-separated list of values of inheritance for a rule within a quality profile. Used only if the parameter 'activation' is set.
+	IsTemplate                    string `form:"is_template,omitempty"`                    // Filter template rules
+	Languages                     string `form:"languages,omitempty"`                      // Comma-separated list of languages
+	Organization                  string `form:"organization,omitempty"`                   // Organization key
+	OwaspMobileTop102024          string `form:"owaspMobileTop10-2024,omitempty"`          // Comma-separated list of OWASP Mobile Top 10 (2024) lowercase categories.
+	OwaspTop10                    string `form:"owaspTop10,omitempty"`                     // Comma-separated list of OWASP Top 10 lowercase categories.
+	OwaspTop102021                string `form:"owaspTop10-2021,omitempty"`                // Comma-separated list of OWASP Top 10 (2021) lowercase categories.
+	Q                             string `form:"q,omitempty"`                              // UTF-8 search query
+	Qprofile                      string `form:"qprofile,omitempty"`                       // Quality profile key to filter on. Used only if the parameter 'activation' is set.
+	Repositories                  string `form:"repositories,omitempty"`                   // Comma-separated list of repositories
+	RuleKey                       string `form:"rule_key,omitempty"`                       // Key of rule to search for
+	RuleKeys                      string `form:"rule_keys,omitempty"`                      // Rule keys
+	S                             string `form:"s,omitempty"`                              // Sort field
+	Severities                    string `form:"severities,omitempty"`                     // Comma-separated list of default severities. Not the same than severity of rules in Quality profiles. Replaced by 'impactSeverities' and 'impactSoftwareQualities'.
+	SonarsourceSecurity           string `form:"sonarsourceSecurity,omitempty"`            // Comma-separated list of SonarSource security categories. Use 'others' to select rules not associated with any category
+	Statuses                      string `form:"statuses,omitempty"`                       // Comma-separated list of status codes
+	Tags                          string `form:"tags,omitempty"`                           // Comma-separated list of tags. Returned rules match any of the tags (OR operator)
+	TemplateKey                   string `form:"template_key,omitempty"`                   // Key of the template rule to filter on. Used to search for the custom rules based on this template.
+	Types                         string `form:"types,omitempty"`                          // Comma-separated list of types. Returned rules match any of the tags (OR operator). Replaced by 'impactSoftwareQualities'.
 }
 
 // SearchResponse is the response for SearchRequest
@@ -217,6 +225,7 @@ type SearchResponseAll struct {
 // ShowRequest Get detailed information about a rule<br>Since 5.5, following fields in the response have been deprecated :<ul><li>"effortToFixDescription" becomes "gapDescription"</li><li>"debtRemFnCoeff" becomes "remFnGapMultiplier"</li><li>"defaultDebtRemFnCoeff" becomes "defaultRemFnGapMultiplier"</li><li>"debtRemFnOffset" becomes "remFnBaseEffort"</li><li>"defaultDebtRemFnOffset" becomes "defaultRemFnBaseEffort"</li><li>"debtOverloaded" becomes "remFnOverloaded"</li></ul>In 7.1, the field 'scope' has been added.
 type ShowRequest struct {
 	Actives      string `form:"actives,omitempty"`      // Show rule's activations for all profiles ("active rules")
+	ContextKey   string `form:"contextKey,omitempty"`   // Return only the description sections matching the given rule-description context key, along with sections that have no context.
 	Key          string `form:"key,omitempty"`          // Rule key
 	Organization string `form:"organization,omitempty"` // Organization key
 }
@@ -296,7 +305,7 @@ type UpdateRequest struct {
 	MarkdownNote               string `form:"markdown_note,omitempty"`                 // Optional note in markdown format. Use empty value to remove current note. Note is not changed if the parameter is not set.
 	Name                       string `form:"name,omitempty"`                          // Rule name (mandatory for custom rule)
 	Organization               string `form:"organization,omitempty"`                  // Organization key
-	Params                     string `form:"params,omitempty"`                        // Parameters as semi-colon list of <key>=<value>, for example 'params=key1=v1;key2=v2' (Only when updating a custom rule)
+	Params                     string `form:"params,omitempty"`                        // Parameters as semi-colon list of &lt;key&gt;=&lt;value&gt;, for example 'params=key1=v1;key2=v2' (Only when updating a custom rule)
 	RemediationFnBaseEffort    string `form:"remediation_fn_base_effort,omitempty"`    // Base effort of the remediation function of the rule
 	RemediationFnType          string `form:"remediation_fn_type,omitempty"`           // Type of the remediation function of the rule
 	RemediationFyGapMultiplier string `form:"remediation_fy_gap_multiplier,omitempty"` // Gap multiplier of the remediation function of the rule

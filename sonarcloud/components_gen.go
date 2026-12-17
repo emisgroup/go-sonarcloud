@@ -3,8 +3,8 @@ package sonarcloud
 import (
 	"encoding/json"
 	"fmt"
-	"github.com/reinoudk/go-sonarcloud/sonarcloud/components"
-	"github.com/reinoudk/go-sonarcloud/sonarcloud/paging"
+	"github.com/emisgroup/go-sonarcloud/sonarcloud/components"
+	"github.com/emisgroup/go-sonarcloud/sonarcloud/paging"
 )
 
 // AUTOMATICALLY GENERATED, DO NOT EDIT BY HAND!

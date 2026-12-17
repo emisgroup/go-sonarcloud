@@ -1,10 +1,10 @@
 package projects
 
-import paging "github.com/reinoudk/go-sonarcloud/sonarcloud/paging"
+import paging "github.com/emisgroup/go-sonarcloud/sonarcloud/paging"
 
 // AUTOMATICALLY GENERATED, DO NOT EDIT BY HAND!
 
-// BulkDeleteRequest Delete one or several projects.<br />Only the 1'000 first items in project filters are taken into account.<br />Requires 'Administer System' permission.<br />At least one parameter is required among analyzedBefore, projects and q
+// BulkDeleteRequest Delete one or several projects.<br />At most 1'000 projects matching the supplied filters are deleted. Repeat the call as needed to delete all matching projects.<br />Requires 'Administer System' permission.<br />At least one parameter is required among analyzedBefore, projects and q
 type BulkDeleteRequest struct {
 	AnalyzedBefore    string `form:"analyzedBefore,omitempty"`    // Filter the projects for which last analysis is older than the given date (exclusive).<br> Either a date (server timezone) or datetime can be provided.
 	OnProvisionedOnly string `form:"onProvisionedOnly,omitempty"` // Filter the projects that are provisioned
@@ -34,11 +34,13 @@ type BulkUpdateKeyResponse struct {
 
 // CreateRequest Create a project.<br/>Requires 'Create Projects' permission
 type CreateRequest struct {
-	Branch       string `form:"branch,omitempty"`       // SCM Branch of the project. The key of the project will become key:branch, for instance 'SonarQube:branch-5.0'
-	Name         string `form:"name,omitempty"`         // Name of the project. If name is longer than 500, it is abbreviated.
-	Organization string `form:"organization,omitempty"` // The key of the organization
-	Project      string `form:"project,omitempty"`      // Key of the project
-	Visibility   string `form:"visibility,omitempty"`   // Whether the created project should be visible to everyone, or only specific user/groups.<br/>If no visibility is specified, the default project visibility of the organization will be used.
+	Branch                 string `form:"branch,omitempty"`                 // SCM Branch of the project. The key of the project will become key:branch, for instance 'SonarQube:branch-5.0'
+	Name                   string `form:"name,omitempty"`                   // Name of the project. If name is longer than 500, it is abbreviated.
+	NewCodeDefinitionType  string `form:"newCodeDefinitionType,omitempty"`  // Project New Code Definition Type<br/><br/>New code definitions of the following types are allowed:<ul><li>previous_version</li><li>days</li><li>date</li><li>version</li><li>reference_branch - defaults to the default branch.</li></ul>
+	NewCodeDefinitionValue string `form:"newCodeDefinitionValue,omitempty"` // Project New Code Definition Value<br/><br/>For each new code definition type, a different value is expected:<ul><li>no value, when the new code definition type is reference_branch</li><li>value is 'previous_version', when the new code definition type is previous_version</li><li>value should be a date &lt;YYYY-MM-DD&gt;, when the new code definition type is date</li><li>value should be version string, when the new code definition type is version</li><li>value should be a number between 1 and 90, when the new code definition type is days</li></ul>
+	Organization           string `form:"organization,omitempty"`           // The key of the organization
+	Project                string `form:"project,omitempty"`                // Key of the project
+	Visibility             string `form:"visibility,omitempty"`             // Whether the created project should be visible to everyone, or only specific user/groups.<br/>If no visibility is specified, the default project visibility will be private for plans that allow private projects.
 }
 
 // CreateResponse is the response for CreateRequest
@@ -55,11 +57,12 @@ type DeleteRequest struct {
 	Project string `form:"project,omitempty"` // Project key
 }
 
-// SearchRequest Search for projects to administrate them.<br>Requires 'System Administrator' permission
+// SearchRequest Search for projects. Results are filtered to projects the caller has access to.
 type SearchRequest struct {
 	AnalyzedBefore    string `form:"analyzedBefore,omitempty"`    // Filter the projects for which last analysis is older than the given date (exclusive).<br> Either a date (server timezone) or datetime can be provided.
 	OnProvisionedOnly string `form:"onProvisionedOnly,omitempty"` // Filter the projects that are provisioned
 	Organization      string `form:"organization,omitempty"`      // The key of the organization
+	ProjectUuidsV4    string `form:"projectUuidsV4,omitempty"`    // Comma-separated list of project ids (UUIDv4)
 	Projects          string `form:"projects,omitempty"`          // Comma-separated list of project keys
 	Q                 string `form:"q,omitempty"`                 // Limit search to: <ul><li>component names that contain the supplied string</li><li>component keys that contain the supplied string</li></ul>
 	Qualifiers        string `form:"qualifiers,omitempty"`        // No longer used
@@ -74,6 +77,7 @@ type SearchResponse struct {
 		Organization     string `json:"organization,omitempty"`
 		Qualifier        string `json:"qualifier,omitempty"`
 		Revision         string `json:"revision,omitempty"`
+		UuidV4           string `json:"uuidV4,omitempty"`
 		Visibility       string `json:"visibility,omitempty"`
 	} `json:"components,omitempty"`
 	Paging paging.Paging `json:"paging,omitempty"`
@@ -93,6 +97,7 @@ type SearchResponseAll struct {
 		Organization     string `json:"organization,omitempty"`
 		Qualifier        string `json:"qualifier,omitempty"`
 		Revision         string `json:"revision,omitempty"`
+		UuidV4           string `json:"uuidV4,omitempty"`
 		Visibility       string `json:"visibility,omitempty"`
 	} `json:"components,omitempty"`
 }

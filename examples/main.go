@@ -2,8 +2,8 @@ package main
 
 import (
 	"fmt"
-	"github.com/reinoudk/go-sonarcloud/sonarcloud"
-	"github.com/reinoudk/go-sonarcloud/sonarcloud/projects"
+	"github.com/emisgroup/go-sonarcloud/sonarcloud"
+	"github.com/emisgroup/go-sonarcloud/sonarcloud/projects"
 	"log"
 	"os"
 )

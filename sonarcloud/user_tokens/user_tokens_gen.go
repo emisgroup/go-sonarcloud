@@ -2,36 +2,42 @@ package user_tokens
 
 // AUTOMATICALLY GENERATED, DO NOT EDIT BY HAND!
 
-// GenerateRequest Generate a user access token. <br />Please keep your tokens secret. They enable to authenticate and analyze projects.<br />It requires administration permissions to specify a 'login' and generate a token for another user. Otherwise, a token is generated for the current user.
+// GenerateRequest Generate a user access token. <br />Please keep your tokens secret. They enable to authenticate and analyze projects.<br />The endpoint generates a token for the logged in user.
 type GenerateRequest struct {
-	Login string `form:"login,omitempty"` // User login. If not set, the token is generated for the authenticated user.
-	Name  string `form:"name,omitempty"`  // Token name
+	ExpirationDate string `form:"expirationDate,omitempty"` // Optional expiration date.
+	Login          string `form:"login,omitempty"`          // Deprecated and ignored. Tokens are always generated for the authenticated user.
+	Name           string `form:"name,omitempty"`           // Token name
 }
 
 // GenerateResponse is the response for GenerateRequest
 type GenerateResponse struct {
-	CreatedAt string `json:"createdAt,omitempty"`
-	Login     string `json:"login,omitempty"`
-	Name      string `json:"name,omitempty"`
-	Token     string `json:"token,omitempty"`
+	CreatedAt      string `json:"createdAt,omitempty"`
+	ExpirationDate string `json:"expirationDate,omitempty"`
+	Login          string `json:"login,omitempty"`
+	Name           string `json:"name,omitempty"`
+	Token          string `json:"token,omitempty"`
+	Type           string `json:"type,omitempty"`
 }
 
-// RevokeRequest Revoke a user access token. <br/>It requires administration permissions to specify a 'login' and revoke a token for another user. Otherwise, the token for the current user is revoked.
+// RevokeRequest Revoke an access token of the authenticated user.
 type RevokeRequest struct {
-	Login string `form:"login,omitempty"` // User login
+	Login string `form:"login,omitempty"` // Deprecated and ignored. Tokens are always revoked for the authenticated user.
 	Name  string `form:"name,omitempty"`  // Token name
 }
 
-// SearchRequest List the access tokens of a user.<br>The login must exist and active.<br>Field 'lastConnectionDate' is only updated every hour, so it may not be accurate, for instance when a user is using a token many times in less than one hour.<br/It requires administration permissions to specify a 'login' and list the tokens of another user. Otherwise, tokens for the current user are listed.
+// SearchRequest List the access tokens of the authenticated user.<br>Field 'lastConnectionDate' is only updated every hour, so it may not be accurate, for instance when a user is using a token many times in less than one hour.
 type SearchRequest struct {
-	Login string `form:"login,omitempty"` // User login
+	Login string `form:"login,omitempty"` // Deprecated and ignored. Tokens are always listed for the authenticated user.
+	Type  string `form:"type,omitempty"`  // Filter tokens by type. If omitted, all tokens are returned.
 }
 
 // SearchResponse is the response for SearchRequest
 type SearchResponse struct {
 	Login      string `json:"login,omitempty"`
 	UserTokens []struct {
-		CreatedAt string `json:"createdAt,omitempty"`
-		Name      string `json:"name,omitempty"`
+		CreatedAt      string `json:"createdAt,omitempty"`
+		Name           string `json:"name,omitempty"`
+		Type           string `json:"type,omitempty"`
+		ExpirationDate string `json:"expirationDate,omitempty"`
 	} `json:"userTokens,omitempty"`
 }
