@@ -232,8 +232,22 @@ type ShowRequest struct {
 
 // ShowResponse is the response for ShowRequest
 type ShowResponse struct {
-	Actives []string `json:"actives,omitempty"`
-	Rule    struct {
+	Actives []struct {
+		CreatedAt string `json:"createdAt,omitempty"`
+		Impacts   []struct {
+			Severity        string `json:"severity,omitempty"`
+			SoftwareQuality string `json:"softwareQuality,omitempty"`
+		} `json:"impacts,omitempty"`
+		Inherit string `json:"inherit,omitempty"`
+		Params  []struct {
+			Key   string `json:"key,omitempty"`
+			Value string `json:"value,omitempty"`
+		} `json:"params,omitempty"`
+		QProfile  string `json:"qProfile,omitempty"`
+		Severity  string `json:"severity,omitempty"`
+		UpdatedAt string `json:"updatedAt,omitempty"`
+	} `json:"actives,omitempty"`
+	Rule struct {
 		CleanCodeAttribute         string `json:"cleanCodeAttribute,omitempty"`
 		CleanCodeAttributeCategory string `json:"cleanCodeAttributeCategory,omitempty"`
 		CreatedAt                  string `json:"createdAt,omitempty"`
@@ -255,6 +269,7 @@ type ShowResponse struct {
 		EffortToFixDescription string   `json:"effortToFixDescription,omitempty"`
 		GapDescription         string   `json:"gapDescription,omitempty"`
 		HtmlDesc               string   `json:"htmlDesc,omitempty"`
+		HtmlNote               string   `json:"htmlNote,omitempty"`
 		Impacts                []struct {
 			Severity        string `json:"severity,omitempty"`
 			SoftwareQuality string `json:"softwareQuality,omitempty"`
@@ -265,6 +280,7 @@ type ShowResponse struct {
 		Lang       string `json:"lang,omitempty"`
 		LangName   string `json:"langName,omitempty"`
 		MdDesc     string `json:"mdDesc,omitempty"`
+		MdNote     string `json:"mdNote,omitempty"`
 		Name       string `json:"name,omitempty"`
 		Params     []struct {
 			DefaultValue string `json:"defaultValue,omitempty"`
