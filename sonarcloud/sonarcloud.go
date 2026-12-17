@@ -27,9 +27,11 @@ type Client struct {
 	common service
 
 	Authentication      *Authentication
+	Autoscan            *Autoscan
 	Ce                  *Ce
 	Components          *Components
 	Favorites           *Favorites
+	Hotspots            *Hotspots
 	Issues              *Issues
 	Languages           *Languages
 	Measures            *Measures
@@ -37,14 +39,17 @@ type Client struct {
 	Notifications       *Notifications
 	Permissions         *Permissions
 	ProjectAnalyses     *ProjectAnalyses
+	ProjectBadges       *ProjectBadges
 	ProjectBranches     *ProjectBranches
 	ProjectLinks        *ProjectLinks
 	ProjectPullRequests *ProjectPullRequests
 	ProjectTags         *ProjectTags
 	Projects            *Projects
 	Qualitygates        *Qualitygates
+	Qualityprofiles     *Qualityprofiles
 	Rules               *Rules
 	Settings            *Settings
+	Sources             *Sources
 	Timemachine         *Timemachine
 	UserGroups          *UserGroups
 	UserProperties      *UserProperties
@@ -70,9 +75,11 @@ func NewClient(org string, token string, client *http.Client) *Client {
 	}
 	c.common.client = c
 	c.Authentication = (*Authentication)(&c.common)
+	c.Autoscan = (*Autoscan)(&c.common)
 	c.Ce = (*Ce)(&c.common)
 	c.Components = (*Components)(&c.common)
 	c.Favorites = (*Favorites)(&c.common)
+	c.Hotspots = (*Hotspots)(&c.common)
 	c.Issues = (*Issues)(&c.common)
 	c.Languages = (*Languages)(&c.common)
 	c.Measures = (*Measures)(&c.common)
@@ -80,14 +87,17 @@ func NewClient(org string, token string, client *http.Client) *Client {
 	c.Notifications = (*Notifications)(&c.common)
 	c.Permissions = (*Permissions)(&c.common)
 	c.ProjectAnalyses = (*ProjectAnalyses)(&c.common)
+	c.ProjectBadges = (*ProjectBadges)(&c.common)
 	c.ProjectBranches = (*ProjectBranches)(&c.common)
 	c.ProjectLinks = (*ProjectLinks)(&c.common)
 	c.ProjectPullRequests = (*ProjectPullRequests)(&c.common)
 	c.ProjectTags = (*ProjectTags)(&c.common)
 	c.Projects = (*Projects)(&c.common)
 	c.Qualitygates = (*Qualitygates)(&c.common)
+	c.Qualityprofiles = (*Qualityprofiles)(&c.common)
 	c.Rules = (*Rules)(&c.common)
 	c.Settings = (*Settings)(&c.common)
+	c.Sources = (*Sources)(&c.common)
 	c.Timemachine = (*Timemachine)(&c.common)
 	c.UserGroups = (*UserGroups)(&c.common)
 	c.UserProperties = (*UserProperties)(&c.common)
