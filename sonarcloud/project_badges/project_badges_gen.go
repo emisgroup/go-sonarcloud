@@ -1,0 +1,3 @@
+package project_badges
+
+// AUTOMATICALLY GENERATED, DO NOT EDIT BY HAND!

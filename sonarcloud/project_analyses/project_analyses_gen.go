@@ -1,6 +1,6 @@
 package project_analyses
 
-import paging "github.com/reinoudk/go-sonarcloud/sonarcloud/paging"
+import paging "github.com/emisgroup/go-sonarcloud/sonarcloud/paging"
 
 // AUTOMATICALLY GENERATED, DO NOT EDIT BY HAND!
 
@@ -53,6 +53,7 @@ type SearchResponse struct {
 		Key                         string `json:"key,omitempty"`
 		ManualNewCodePeriodBaseline bool   `json:"manualNewCodePeriodBaseline,omitempty"`
 		ProjectVersion              string `json:"projectVersion,omitempty"`
+		RelativePathFromScmRoot     string `json:"relativePathFromScmRoot,omitempty"`
 		Revision                    string `json:"revision,omitempty"`
 	} `json:"analyses,omitempty"`
 	Paging paging.Paging `json:"paging,omitempty"`
@@ -76,6 +77,7 @@ type SearchResponseAll struct {
 		Key                         string `json:"key,omitempty"`
 		ManualNewCodePeriodBaseline bool   `json:"manualNewCodePeriodBaseline,omitempty"`
 		ProjectVersion              string `json:"projectVersion,omitempty"`
+		RelativePathFromScmRoot     string `json:"relativePathFromScmRoot,omitempty"`
 		Revision                    string `json:"revision,omitempty"`
 	} `json:"analyses,omitempty"`
 }

@@ -1,6 +1,6 @@
 package components
 
-import paging "github.com/reinoudk/go-sonarcloud/sonarcloud/paging"
+import paging "github.com/emisgroup/go-sonarcloud/sonarcloud/paging"
 
 // AUTOMATICALLY GENERATED, DO NOT EDIT BY HAND!
 
@@ -49,26 +49,29 @@ type ShowRequest struct {
 type ShowResponse struct {
 	Ancestors []struct {
 		AnalysisDate string   `json:"analysisDate,omitempty"`
+		Description  string   `json:"description,omitempty"`
 		Key          string   `json:"key,omitempty"`
 		Name         string   `json:"name,omitempty"`
 		Organization string   `json:"organization,omitempty"`
 		Path         string   `json:"path,omitempty"`
 		Qualifier    string   `json:"qualifier,omitempty"`
-		Version      string   `json:"version,omitempty"`
-		Description  string   `json:"description,omitempty"`
 		Tags         []string `json:"tags,omitempty"`
+		Version      string   `json:"version,omitempty"`
 		Visibility   string   `json:"visibility,omitempty"`
 	} `json:"ancestors,omitempty"`
 	Component struct {
-		AnalysisDate   string `json:"analysisDate,omitempty"`
-		Key            string `json:"key,omitempty"`
-		Language       string `json:"language,omitempty"`
-		LeakPeriodDate string `json:"leakPeriodDate,omitempty"`
-		Name           string `json:"name,omitempty"`
-		Organization   string `json:"organization,omitempty"`
-		Path           string `json:"path,omitempty"`
-		Qualifier      string `json:"qualifier,omitempty"`
-		Version        string `json:"version,omitempty"`
+		AnalysisDate   string   `json:"analysisDate,omitempty"`
+		Description    string   `json:"description,omitempty"`
+		Key            string   `json:"key,omitempty"`
+		Language       string   `json:"language,omitempty"`
+		LeakPeriodDate string   `json:"leakPeriodDate,omitempty"`
+		Name           string   `json:"name,omitempty"`
+		Organization   string   `json:"organization,omitempty"`
+		Path           string   `json:"path,omitempty"`
+		Qualifier      string   `json:"qualifier,omitempty"`
+		Tags           []string `json:"tags,omitempty"`
+		Version        string   `json:"version,omitempty"`
+		Visibility     string   `json:"visibility,omitempty"`
 	} `json:"component,omitempty"`
 }
 

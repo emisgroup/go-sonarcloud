@@ -1,0 +1,33 @@
+{
+  "permissionTemplates": [
+    {
+      "id": "AU-Tpxb--iU5OvuD2FLy",
+      "name": "Default template for Projects",
+      "description": "This is the default template for projects",
+      "projectKeyPattern": "",
+      "createdAt": "2016-01-01T00:00:00+0000",
+      "updatedAt": "2016-01-01T00:00:00+0000",
+      "permissions": [
+        {
+          "key": "admin",
+          "usersCount": 1,
+          "groupsCount": 1,
+          "withProjectCreator": true
+        }
+      ]
+    }
+  ],
+  "defaultTemplates": [
+    {
+      "templateId": "AU-Tpxb--iU5OvuD2FLy",
+      "qualifier": "TRK"
+    }
+  ],
+  "permissions": [
+    {
+      "key": "admin",
+      "name": "Administer",
+      "description": "Access project settings and perform administration tasks."
+    }
+  ]
+}

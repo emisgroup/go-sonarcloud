@@ -65,7 +65,7 @@ func newRequest(responseExampleRequest ResponseExampleRequest) (*http.Request, e
 }
 
 func qualifier(pkg string) string {
-	return fmt.Sprintf("github.com/reinoudk/go-sonarcloud/sonarcloud/%s", pkg)
+	return fmt.Sprintf("github.com/emisgroup/go-sonarcloud/sonarcloud/%s", pkg)
 }
 
 func ifTrueGen(ok bool, statement *Statement) *Statement {

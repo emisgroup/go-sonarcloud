@@ -33,7 +33,8 @@ type ListResponse struct {
 				ExampleValue       string   `json:"exampleValue,omitempty"`
 				PossibleValues     []string `json:"possibleValues,omitempty"`
 			} `json:"params,omitempty"`
-			Post bool `json:"post,omitempty"`
+			Post                             bool `json:"post,omitempty"`
+			SupportsScopedOrganizationTokens bool `json:"supportsScopedOrganizationTokens,omitempty"`
 		} `json:"actions,omitempty"`
 		Description string `json:"description,omitempty"`
 		Path        string `json:"path,omitempty"`

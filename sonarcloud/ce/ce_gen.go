@@ -53,7 +53,7 @@ type ActivityStatusResponse struct {
 	PendingTime float64 `json:"pendingTime,omitempty"`
 }
 
-// ComponentRequest Get the pending tasks, in-progress tasks and the last executed task of a given component (usually a project).<br>Requires the following permission: 'Browse' on the specified component.<br>Either 'componentId' or 'component' must be provided.
+// ComponentRequest Get the pending tasks, in-progress tasks and the last executed task of a given component (usually a project).<br>Requires authentication and the following permission: 'Browse' on the specified component.<br>Either 'componentId' or 'component' must be provided.
 type ComponentRequest struct {
 	Component   string `form:"component,omitempty"`   //
 	ComponentId string `form:"componentId,omitempty"` //

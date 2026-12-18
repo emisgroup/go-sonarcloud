@@ -1,6 +1,6 @@
 package favorites
 
-import paging "github.com/reinoudk/go-sonarcloud/sonarcloud/paging"
+import paging "github.com/emisgroup/go-sonarcloud/sonarcloud/paging"
 
 // AUTOMATICALLY GENERATED, DO NOT EDIT BY HAND!
 
@@ -9,7 +9,7 @@ type AddRequest struct {
 	Component string `form:"component,omitempty"` // Component key. Only components with qualifier TRK are supported
 }
 
-// RemoveRequest Remove a component (project, directory, file etc.) as favorite for the authenticated user.<br>Requires authentication.
+// RemoveRequest Remove a component (project, directory, file etc.) as favorite for the authenticated user.<br>Requires authentication and the following permission: 'Browse' on the project.
 type RemoveRequest struct {
 	Component string `form:"component,omitempty"` // Component key
 }

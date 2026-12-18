@@ -2,11 +2,13 @@ package main
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	. "github.com/dave/jennifer/jen"
 	"github.com/iancoleman/strcase"
 	"io/ioutil"
 	"net/http"
+	"os"
 	"reflect"
 	"time"
 )
@@ -29,9 +31,17 @@ type Param struct {
 	DeprecatedSince string `json:"deprecatedSince"`
 }
 
-func (p *Param) render() *Statement {
-	return renderId(p.Key).String().Tag(map[string]string{"form": p.Key + ",omitempty"}).Comment(p.Description)
+func (p *Param) render(multiValue bool) *Statement {
+	field := renderId(p.Key)
+	if multiValue {
+		// Encoded as a repeated form key, i.e. values=a&values=b
+		field.Index()
+	}
+	return field.String().Tag(map[string]string{"form": p.Key + ",omitempty"}).Comment(p.Description)
 }
+
+// errUnsupportedExample is returned when an action has no JSON response example to generate a response type from.
+var errUnsupportedExample = errors.New("unsupported response example")
 
 type ResponseExampleRequest struct {
 	ID         string
@@ -129,7 +139,8 @@ func (g *RequestStructGenerator) generate() *Statement {
 			continue
 		}
 
-		fields[i] = param.render()
+		multiValue := contains(fmt.Sprintf("%s/%s/%s", g.service.endpoint(), g.action.Key, param.Key), multiValueParams)
+		fields[i] = param.render(multiValue)
 	}
 
 	statement := Commentf("%s %s", g.action.requestTypeName(), g.action.Description)
@@ -195,6 +206,32 @@ func (a *Action) responseAllStruct(collection Field) *Statement {
 	return Empty()
 }
 
+func (a *Action) localExamplePath(endpoint string) string {
+	return fmt.Sprintf("%s/%s/%s.json", examplesDir, endpoint, a.Key)
+}
+
+func (a *Action) hasLocalExample(endpoint string) bool {
+	_, err := os.Stat(a.localExamplePath(endpoint))
+	return err == nil
+}
+
+// example returns the response example for the action, preferring a local override in examplesDir over the API.
+func (a *Action) example(endpoint string) (map[string]interface{}, error) {
+	file, err := os.ReadFile(a.localExamplePath(endpoint))
+	if errors.Is(err, os.ErrNotExist) {
+		return a.fetchExample(endpoint)
+	}
+	if err != nil {
+		return nil, fmt.Errorf("could not read local example: %+v", err)
+	}
+
+	var example map[string]interface{}
+	if err := json.Unmarshal(file, &example); err != nil {
+		return nil, fmt.Errorf("could not unmarshall local example: %+v", err)
+	}
+	return example, nil
+}
+
 func (a *Action) fetchExample(endpoint string) (map[string]interface{}, error) {
 	controller := fmt.Sprintf("api/%s", endpoint)
 	request := ResponseExampleRequest{ID: a.responseTypeName(), RequestID: a.id(), Controller: controller, Action: a.Key}
@@ -233,6 +270,6 @@ func (a *Action) fetchExample(endpoint string) (map[string]interface{}, error) {
 
 		return example, nil
 	} else {
-		return nil, fmt.Errorf("unsupported response format %s", responseExample.Format)
+		return nil, fmt.Errorf("%w: format %q", errUnsupportedExample, responseExample.Format)
 	}
 }
